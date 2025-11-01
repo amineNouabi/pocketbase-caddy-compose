@@ -1,0 +1,23 @@
+services:
+  caddy:
+    image: caddy:latest
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddy_data:/data
+      - ${DATA_FOLDER}/caddy_config:/config
+      - ${DATA_FOLDER}/caddy_config/Caddyfile:/etc/caddy/Caddyfile
+
+  pocketbase:
+    build: ./docker/pocketbase
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - pocketbase_data:/pb/pb_data
+
+volumes:
+  pocketbase_data:
+  caddy_data:

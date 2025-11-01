@@ -1,0 +1,5 @@
+pb-apexo.nouabi.engineer {
+    reverse_proxy pocketbase:8080 {
+      flush_interval -1
+    }
+}
